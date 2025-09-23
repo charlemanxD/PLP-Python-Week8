@@ -1,5 +1,4 @@
 import streamlit as st
-import matplotlib.pyplot as plt
 import pandas as pd
 from wordcloud import WordCloud
 
@@ -50,6 +49,9 @@ all_text = ' '.join(all_words)
 # word cloud
 wordcloud = WordCloud(width=800, height=400, background_color='white').generate(all_text)
 
+# Paper counts by source
+paper_counts = df_cleaned['source_x'].value_counts()
+
 
 # ############ A P P   S E C T I O N ##################
 
@@ -63,13 +65,14 @@ st.write("Simple exploration of COVID-19 research papers")
 st.title('Publications over time')
 st.line_chart(publication_per_year)
 
-# # Plot distribution
-st.title('Top 10 Most Frequent Words')
-st.bar_chart(words_frequencies)
-
-# word cloud
+# word cloud of paper titles
 st.title('Word Cloud of Text Data')
 st.image(wordcloud.to_array(), caption='Word Cloud', use_container_width=True)
+
+
+# Plot distribution of paper counts by source
+st.title('Paper count by source')
+st.bar_chart(paper_counts)
 
 # Show sample of the data
 st.title('Sample data')
